@@ -17,11 +17,13 @@
         ['title' => 'Сделки по визитам', 'text' => 'Связывает визит со сделкой. Передает дату, время, услуги и стоимость. Если подходящей сделки нет, создает новую.'],
         ['title' => 'Обновление этапов', 'text' => 'Пациент записался, подтвердил визит, пришел или отменил запись. Сделка переходит на нужный этап amoCRM. Удаление записи тоже учитывается.'],
         ['title' => 'Ваши поля и воронки', 'text' => 'Вы выбираете воронки, этапы и поля, с которыми будет работать интеграция.'],
+        ['title' => 'Загрузка визитов за период', 'text' => 'Выберите даты в кабинете Clever. Интеграция загрузит визиты из SQNS и создаст или обновит сделки в amoCRM.'],
+        ['title' => 'Журнал выгрузок', 'text' => 'В кабинете Clever видно, какие визиты выгрузились в amoCRM и где возникла ошибка. Неудачную выгрузку можно запустить повторно.'],
     ];
     $faqs = [
         ['question' => 'Нужно менять привычную работу в SQNS?', 'answer' => 'Нет. Расписание и визиты остаются в SQNS. В amoCRM передаются данные для работы с пациентами и сделками.'],
         ['question' => 'Можно создавать записи в SQNS из amoCRM?', 'answer' => 'Эта интеграция передает данные из SQNS в amoCRM. Создание записи в SQNS из карточки amoCRM нужно обсуждать отдельно.'],
-        ['question' => 'Как подключиться?', 'answer' => 'Оставьте заявку. Проверим доступы к SQNS и amoCRM, настроим воронки, этапы и поля, затем проверим передачу на тестовом визите. Объем и стоимость настройки согласуем до начала работ.'],
+        ['question' => 'Как подключиться?', 'answer' => 'Начните с консультации. Разберём, как вы работаете в SQNS и amoCRM, поможем настроить воронки, этапы и поля и проверим передачу на тестовом визите.'],
     ];
     $schema = [
         '@context' => 'https://schema.org',
@@ -80,10 +82,10 @@
         @include('site.landings.sections.hero', ['landing' => null, 'section' => [
             'heading' => 'Интеграция SQNS с amoCRM для клиник',
             'kicker' => 'Интеграция',
-            'lead' => 'Записи пациентов из SQNS появляются в amoCRM. Контакты, сделки и этапы обновляются автоматически.',
+            'lead' => 'Записи пациентов из SQNS появляются в amoCRM. Контакты, сделки и этапы обновляются автоматически. При первом подключении 7 дней бесплатно.',
             'breadcrumb' => ['url' => route('site.widgets.index'), 'label' => 'Виджеты', 'current' => 'Интеграция SQNS с amoCRM'],
             'primary_cta' => [
-                'label' => 'Подключить интеграцию',
+                'label' => 'Получить консультацию',
                 'url' => route('site.contacts'),
                 'offer' => 'Подключение SQNS и amoCRM',
             ],
@@ -106,7 +108,7 @@
             <div class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
                 <div class="grid gap-4 border-b border-slate-200 bg-slate-950 p-6 text-white md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:p-8">
                     <h2 class="text-3xl font-black tracking-tight md:text-4xl" id="sqns-pricing-title">Стоимость интеграции</h2>
-                    <p class="max-w-md text-sm leading-7 text-white/72">Лицензии SQNS и amoCRM оплачиваются отдельно. Настройку и доработки согласуем перед подключением.</p>
+                    <p class="max-w-md text-sm leading-7 text-white/72">Цены указаны за одно подключение к аккаунту amoCRM. Лицензии SQNS и amoCRM оплачиваются отдельно.</p>
                 </div>
 
                 <table class="w-full text-left" aria-labelledby="sqns-pricing-title">
@@ -127,7 +129,7 @@
                 </table>
 
                 <div class="border-t border-slate-200 p-6 md:p-8">
-                    <button type="button" class="lh-btn-primary" data-lead-open data-lead-offer="Подключение SQNS и amoCRM">Обсудить подключение</button>
+                    <button type="button" class="lh-btn-primary" data-lead-open data-lead-offer="Подключение SQNS и amoCRM">Получить консультацию</button>
                 </div>
             </div>
         </div>
