@@ -25,6 +25,6 @@ class WidgetController extends Controller
             ->where('slug', $slug)
             ->firstOrFail();
 
-        return view('site.widgets.show', compact('widget'));
+        return view($widget->slug === 'sqns' ? 'site.widgets.sqns' : 'site.widgets.show', compact('widget'));
     }
 }
