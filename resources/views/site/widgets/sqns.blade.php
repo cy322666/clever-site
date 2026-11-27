@@ -64,7 +64,7 @@
 @endphp
 
 @push('meta')
-    <link rel="stylesheet" href="{{ asset('assets/widgets/sqns.css') }}?v=20261127-2">
+    <link rel="stylesheet" href="{{ asset('assets/widgets/sqns.css') }}?v=20261127-3">
     <meta property="og:type" content="website">
     <meta property="og:title" content="{{ $widget->seo_title ?: $widget->title }}">
     <meta property="og:description" content="{{ $widget->seo_description ?: $widget->short_description }}">
@@ -78,33 +78,45 @@
 
 @section('content')
     <div class="sqns-page">
-        <div class="sqns-container">
-            <nav class="sqns-breadcrumb" aria-label="Хлебные крошки">
-                <a href="{{ route('site.widgets.index') }}">Виджеты</a><span aria-hidden="true">/</span><span>SQNS</span>
-            </nav>
-
-            <section class="sqns-hero">
-                <p class="sqns-kicker"><img src="{{ asset('images/widgets/sqns.svg') }}" width="26" height="26" alt="">Для клиник, которые используют SQNS</p>
-                <h1>Интеграция SQNS<br>и amoCRM</h1>
-                <p class="sqns-lead">Записи пациентов из SQNS появляются в amoCRM. Контакты, сделки и этапы обновляются автоматически.</p>
-                <div class="sqns-hero-actions">
-                    <button type="button" class="sqns-button" data-lead-open data-lead-offer="Подключение SQNS и amoCRM">Подключить интеграцию</button>
-                    <a href="#sqns-pricing" class="sqns-text-link">Стоимость</a>
+        <section class="sqns-hero">
+            <div class="container-wrap">
+                <nav class="sqns-breadcrumb" aria-label="Хлебные крошки">
+                    <a href="{{ route('site.home') }}">Главная</a><span aria-hidden="true">/</span><a href="{{ route('site.widgets.index') }}">Виджеты</a><span aria-hidden="true">/</span><span>SQNS</span>
+                </nav>
+                <div class="sqns-hero-grid">
+                    <div>
+                        <p class="sqns-kicker">Интеграция для клиник</p>
+                        <h1 class="lh-title">Интеграция<br>SQNS и <span>amoCRM</span></h1>
+                        <p class="sqns-lead">Записи пациентов из SQNS появляются в amoCRM. Контакты, сделки и этапы обновляются автоматически.</p>
+                        <div class="sqns-hero-actions">
+                            <button type="button" class="sqns-button lh-btn-primary" data-lead-open data-lead-offer="Подключение SQNS и amoCRM">Подключить интеграцию</button>
+                            <a href="#sqns-pricing" class="sqns-button sqns-button-secondary lh-btn-outline">Стоимость</a>
+                        </div>
+                    </div>
+                    <dl class="sqns-summary" aria-label="Об интеграции">
+                        <div><dt>Направление обмена</dt><dd>Из SQNS в amoCRM</dd></div>
+                        <div><dt>Данные</dt><dd>Визиты, контакты пациентов и статусы</dd></div>
+                        <div><dt>Настройка</dt><dd>Ваши поля, этапы и воронки</dd></div>
+                    </dl>
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <section class="sqns-section sqns-split" aria-labelledby="sqns-features-title">
-                <h2 id="sqns-features-title">Что умеет интеграция</h2>
-                <dl class="sqns-feature-list">
-                    @foreach($features as $feature)
-                        <div class="sqns-feature"><dt>{{ $feature['title'] }}</dt><dd>{{ $feature['text'] }}</dd></div>
-                    @endforeach
-                </dl>
-            </section>
+        <div class="container-wrap">
+            @include('site.landings.sections.cards', ['section' => [
+                'kicker' => 'Возможности',
+                'title' => 'Что умеет интеграция',
+                'columns' => 2,
+                'items' => $features,
+            ]])
 
-            <section class="sqns-section sqns-split" id="sqns-pricing" aria-labelledby="sqns-pricing-title">
-                <h2 id="sqns-pricing-title">Стоимость</h2>
-                <div class="sqns-pricing">
+            <section class="sqns-section sqns-pricing-grid" id="sqns-pricing" aria-labelledby="sqns-pricing-title">
+                <div class="sqns-section-copy">
+                    <p class="sqns-kicker">Стоимость</p>
+                    <h2 class="sqns-section-title" id="sqns-pricing-title">Стоимость интеграции</h2>
+                    <p class="sqns-section-description">Выберите удобный срок использования. Возможности интеграции одинаковы для всех периодов.</p>
+                </div>
+                <div class="sqns-pricing lc-card">
                     <p class="sqns-price"><strong>2 990</strong> <span>руб. в месяц</span></p>
                     <p class="sqns-price-caption">За использование интеграции SQNS и amoCRM.</p>
                     <details class="sqns-periods">
@@ -116,15 +128,16 @@
                         </tbody></table>
                     </details>
                     <p class="sqns-terms">Лицензии SQNS и amoCRM оплачиваются отдельно. Настройку и доработки согласуем перед подключением.</p>
-                    <button type="button" class="sqns-button" data-lead-open data-lead-offer="Подключение SQNS и amoCRM">Обсудить подключение</button>
+                    <button type="button" class="sqns-button lh-btn-primary" data-lead-open data-lead-offer="Подключение SQNS и amoCRM">Обсудить подключение</button>
                 </div>
             </section>
 
-            <section class="sqns-section sqns-split" aria-labelledby="sqns-faq-title">
-                <h2 id="sqns-faq-title">Вопросы</h2>
+            <section class="sqns-section sqns-faq-section" aria-labelledby="sqns-faq-title">
+                <p class="sqns-kicker">FAQ</p>
+                <h2 class="sqns-section-title" id="sqns-faq-title">Вопросы о подключении</h2>
                 <div class="sqns-faq">
                     @foreach($faqs as $faq)
-                        <details><summary>{{ $faq['question'] }}<span aria-hidden="true">+</span></summary><p>{{ $faq['answer'] }}</p></details>
+                        <details><summary>{{ $faq['question'] }}<span class="sqns-faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>{{ $faq['answer'] }}</p></details>
                     @endforeach
                 </div>
             </section>
