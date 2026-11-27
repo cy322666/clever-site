@@ -84,6 +84,52 @@
             color: #475569;
             text-align: center;
         }
+
+        .sqns-pricing-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+            grid-template-rows: auto 1fr;
+            grid-template-areas: "intro prices" "action prices";
+            align-items: start;
+            gap: 24px clamp(32px, 6vw, 80px);
+        }
+        .sqns-pricing-intro { grid-area: intro; }
+        .sqns-pricing-intro .site-subtitle { max-width: 38ch; }
+        .sqns-pricing-table {
+            grid-area: prices;
+            width: 100%;
+            border-bottom: 1px solid var(--site-border, #e1e4e5);
+            color: var(--site-text, #17191b);
+            text-align: left;
+        }
+        .sqns-pricing-table th,
+        .sqns-pricing-table td { padding: 12px 0; }
+        .sqns-pricing-table thead th {
+            color: var(--site-text-muted, #646b71);
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .sqns-pricing-table tbody th,
+        .sqns-pricing-table tbody td {
+            border-top: 1px solid var(--site-border, #e1e4e5);
+            font-weight: 600;
+        }
+        .sqns-pricing-table :is(th, td):last-child {
+            padding-left: 16px;
+            text-align: right;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+        .sqns-pricing-action { grid-area: action; }
+
+        @media (max-width: 767px) {
+            .sqns-pricing-layout {
+                grid-template-columns: minmax(0, 1fr);
+                grid-template-rows: auto;
+                grid-template-areas: "intro" "prices" "action";
+                gap: 20px;
+            }
+        }
     </style>
 @endpush
 
@@ -122,34 +168,32 @@
         ]])
     </div>
 
-    <section class="site-section" id="sqns-pricing" aria-labelledby="sqns-pricing-title">
-        <div class="container-wrap">
-            <div class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-                <div class="grid gap-4 border-b border-slate-200 bg-slate-950 p-6 text-white md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:p-8">
-                    <h2 class="text-3xl font-black tracking-tight md:text-4xl" id="sqns-pricing-title">Стоимость интеграции</h2>
-                    <p class="max-w-md text-sm leading-7 text-white/72">Цены указаны за одно подключение к аккаунту amoCRM. Лицензии SQNS и amoCRM оплачиваются отдельно.</p>
-                </div>
+    <section class="landing-section" id="sqns-pricing" aria-labelledby="sqns-pricing-title">
+        <div class="container-wrap sqns-pricing-layout">
+            <div class="sqns-pricing-intro">
+                <h2 class="lc-title" id="sqns-pricing-title">Стоимость интеграции</h2>
+                <p class="site-subtitle">Цены указаны за одно подключение к аккаунту amoCRM. Лицензии SQNS и amoCRM оплачиваются отдельно.</p>
+            </div>
 
-                <table class="w-full text-left" aria-labelledby="sqns-pricing-title">
-                    <thead class="bg-slate-50 text-xs font-extrabold uppercase tracking-[0.08em] text-slate-500">
+            <table class="sqns-pricing-table" aria-labelledby="sqns-pricing-title">
+                <thead>
+                    <tr>
+                        <th scope="col">Период</th>
+                        <th scope="col">Стоимость</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($plans as $plan)
                         <tr>
-                            <th scope="col" class="px-5 py-4">Период</th>
-                            <th scope="col" class="px-5 py-4 text-right">Стоимость</th>
+                            <th scope="row">{{ $plan['period'] }}</th>
+                            <td>{{ number_format($plan['price'], 0, '.', ' ') }} руб.</td>
                         </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100 text-sm">
-                        @foreach($plans as $plan)
-                            <tr class="transition hover:bg-orange-50/40">
-                                <th scope="row" class="px-5 py-5 text-lg font-black text-slate-950">{{ $plan['period'] }}</th>
-                                <td class="px-5 py-5 text-right font-black text-slate-950">{{ number_format($plan['price'], 0, '.', ' ') }} руб.</td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+                    @endforeach
+                </tbody>
+            </table>
 
-                <div class="border-t border-slate-200 p-6 md:p-8">
-                    <button type="button" class="lh-btn-primary" data-lead-open data-lead-offer="Подключение SQNS и amoCRM">Получить консультацию</button>
-                </div>
+            <div class="sqns-pricing-action">
+                <button type="button" class="lh-btn-primary" data-lead-open data-lead-offer="Подключение SQNS и amoCRM">Получить консультацию</button>
             </div>
         </div>
     </section>
