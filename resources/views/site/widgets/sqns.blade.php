@@ -88,11 +88,7 @@
                 'offer' => 'Подключение SQNS и amoCRM',
             ],
             'secondary_cta' => ['label' => 'Стоимость', 'url' => '#sqns-pricing'],
-            'panel_items' => [
-                'Направление обмена: Из SQNS в amoCRM',
-                'Настройка: Ваши поля, этапы и воронки',
-                'Стоимость: '.number_format($plans[0]['price'], 0, '.', ' ').' руб. в месяц',
-            ],
+            'show_info_panel' => false,
         ]])
     </div>
 

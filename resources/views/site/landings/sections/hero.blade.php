@@ -9,6 +9,7 @@
 
     .lh-grid { display:grid; grid-template-columns:1fr .55fr; gap:56px; align-items:center; margin-top:28px; margin-bottom:64px; position:relative; z-index:1; min-height:420px; }
     .lh-grid-launch { grid-template-columns:1fr .82fr; align-items:stretch; min-height:460px; }
+    .lh-grid-single { grid-template-columns:minmax(0, 720px); }
 
     .lh-kicker { font-family:'Manrope',system-ui,sans-serif; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.14em; color:#f97316; margin-top:0; }
 
@@ -310,6 +311,7 @@
 
 @php
     $landingSlug = $landing->slug ?? null;
+    $showInfoPanel = $section['show_info_panel'] ?? true;
 @endphp
 
 <section class="landing-section">
@@ -322,7 +324,7 @@
             <span aria-current="page">{{ $section['breadcrumb']['current'] ?? strip_tags($landing->h1 ?: $landing->title) }}</span>
         </nav>
 
-        <div class="lh-grid {{ $landingSlug === 'vnedrenie-amocrm' ? 'lh-grid-launch' : '' }}">
+        <div @class(['lh-grid', 'lh-grid-launch' => $landingSlug === 'vnedrenie-amocrm', 'lh-grid-single' => ! $showInfoPanel])>
             <div>
                 @if(!empty($section['kicker']))
                     <p class="lh-kicker lh-anim">{{ $section['kicker'] }}</p>
@@ -398,7 +400,7 @@
                         </div>
                     </div>
                 </aside>
-            @else
+            @elseif($showInfoPanel)
                 <aside class="lh-info lh-anim">
                     @php
                         $hasLabels = false;
