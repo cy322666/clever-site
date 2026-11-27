@@ -81,7 +81,6 @@
     <div class="container-wrap landing-shell">
         @include('site.landings.sections.hero', ['landing' => null, 'section' => [
             'heading' => 'Интеграция SQNS с amoCRM для клиник',
-            'kicker' => 'Интеграция',
             'lead' => 'Записи пациентов из SQNS появляются в amoCRM. Контакты, сделки и этапы обновляются автоматически. При первом подключении 7 дней бесплатно.',
             'breadcrumb' => ['url' => route('site.widgets.index'), 'label' => 'Виджеты', 'current' => 'Интеграция SQNS с amoCRM'],
             'primary_cta' => [
