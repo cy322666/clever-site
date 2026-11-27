@@ -95,7 +95,6 @@
 
     <div class="container-wrap landing-shell">
         @include('site.landings.sections.cards', ['section' => [
-            'kicker' => 'Возможности',
             'title' => 'Что умеет интеграция',
             'columns' => 2,
             'items' => $features,
