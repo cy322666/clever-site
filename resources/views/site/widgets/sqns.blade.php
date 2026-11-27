@@ -64,7 +64,6 @@
 @endphp
 
 @push('meta')
-    <link rel="stylesheet" href="{{ asset('assets/widgets/sqns.css') }}?v=20261127-3">
     <meta property="og:type" content="website">
     <meta property="og:title" content="{{ $widget->seo_title ?: $widget->title }}">
     <meta property="og:description" content="{{ $widget->seo_description ?: $widget->short_description }}">
@@ -77,70 +76,71 @@
 @endpush
 
 @section('content')
-    <div class="sqns-page">
-        <section class="sqns-hero">
-            <div class="container-wrap">
-                <nav class="sqns-breadcrumb" aria-label="Хлебные крошки">
-                    <a href="{{ route('site.home') }}">Главная</a><span aria-hidden="true">/</span><a href="{{ route('site.widgets.index') }}">Виджеты</a><span aria-hidden="true">/</span><span>SQNS</span>
-                </nav>
-                <div class="sqns-hero-grid">
-                    <div>
-                        <p class="sqns-kicker">Интеграция для клиник</p>
-                        <h1 class="lh-title">Интеграция<br>SQNS и <span>amoCRM</span></h1>
-                        <p class="sqns-lead">Записи пациентов из SQNS появляются в amoCRM. Контакты, сделки и этапы обновляются автоматически.</p>
-                        <div class="sqns-hero-actions">
-                            <button type="button" class="sqns-button lh-btn-primary" data-lead-open data-lead-offer="Подключение SQNS и amoCRM">Подключить интеграцию</button>
-                            <a href="#sqns-pricing" class="sqns-button sqns-button-secondary lh-btn-outline">Стоимость</a>
-                        </div>
-                    </div>
-                    <dl class="sqns-summary" aria-label="Об интеграции">
-                        <div><dt>Направление обмена</dt><dd>Из SQNS в amoCRM</dd></div>
-                        <div><dt>Данные</dt><dd>Визиты, контакты пациентов и статусы</dd></div>
-                        <div><dt>Настройка</dt><dd>Ваши поля, этапы и воронки</dd></div>
-                    </dl>
+    <div class="container-wrap landing-shell">
+        @include('site.landings.sections.hero', ['landing' => null, 'section' => [
+            'heading' => 'Интеграция SQNS с amoCRM для клиник',
+            'kicker' => 'Интеграция',
+            'lead' => 'Записи пациентов из SQNS появляются в amoCRM. Контакты, сделки и этапы обновляются автоматически.',
+            'breadcrumb' => ['url' => route('site.widgets.index'), 'label' => 'Виджеты', 'current' => 'Интеграция SQNS с amoCRM'],
+            'primary_cta' => [
+                'label' => 'Подключить интеграцию',
+                'url' => route('site.contacts'),
+                'offer' => 'Подключение SQNS и amoCRM',
+            ],
+            'secondary_cta' => ['label' => 'Стоимость', 'url' => '#sqns-pricing'],
+            'panel_items' => [
+                'Направление обмена: Из SQNS в amoCRM',
+                'Настройка: Ваши поля, этапы и воронки',
+                'Стоимость: '.number_format($plans[0]['price'], 0, '.', ' ').' руб. в месяц',
+            ],
+        ]])
+    </div>
+
+    <div class="container-wrap landing-shell">
+        @include('site.landings.sections.cards', ['section' => [
+            'kicker' => 'Возможности',
+            'title' => 'Что умеет интеграция',
+            'columns' => 2,
+            'items' => $features,
+        ]])
+    </div>
+
+    <section class="site-section" id="sqns-pricing" aria-labelledby="sqns-pricing-title">
+        <div class="container-wrap">
+            <div class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+                <div class="grid gap-4 border-b border-slate-200 bg-slate-950 p-6 text-white md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:p-8">
+                    <h2 class="text-3xl font-black tracking-tight md:text-4xl" id="sqns-pricing-title">Стоимость интеграции</h2>
+                    <p class="max-w-md text-sm leading-7 text-white/72">Лицензии SQNS и amoCRM оплачиваются отдельно. Настройку и доработки согласуем перед подключением.</p>
+                </div>
+
+                <table class="w-full text-left" aria-labelledby="sqns-pricing-title">
+                    <thead class="bg-slate-50 text-xs font-extrabold uppercase tracking-[0.08em] text-slate-500">
+                        <tr>
+                            <th scope="col" class="px-5 py-4">Период</th>
+                            <th scope="col" class="px-5 py-4 text-right">Стоимость</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-sm">
+                        @foreach($plans as $plan)
+                            <tr class="transition hover:bg-orange-50/40">
+                                <th scope="row" class="px-5 py-5 text-lg font-black text-slate-950">{{ $plan['period'] }}</th>
+                                <td class="px-5 py-5 text-right font-black text-slate-950">{{ number_format($plan['price'], 0, '.', ' ') }} руб.</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+
+                <div class="border-t border-slate-200 p-6 md:p-8">
+                    <button type="button" class="lh-btn-primary" data-lead-open data-lead-offer="Подключение SQNS и amoCRM">Обсудить подключение</button>
                 </div>
             </div>
-        </section>
-
-        <div class="container-wrap">
-            @include('site.landings.sections.cards', ['section' => [
-                'kicker' => 'Возможности',
-                'title' => 'Что умеет интеграция',
-                'columns' => 2,
-                'items' => $features,
-            ]])
-
-            <section class="sqns-section sqns-pricing-grid" id="sqns-pricing" aria-labelledby="sqns-pricing-title">
-                <div class="sqns-section-copy">
-                    <p class="sqns-kicker">Стоимость</p>
-                    <h2 class="sqns-section-title" id="sqns-pricing-title">Стоимость интеграции</h2>
-                    <p class="sqns-section-description">Выберите удобный срок использования. Возможности интеграции одинаковы для всех периодов.</p>
-                </div>
-                <div class="sqns-pricing lc-card">
-                    <p class="sqns-price"><strong>2 990</strong> <span>руб. в месяц</span></p>
-                    <p class="sqns-price-caption">За использование интеграции SQNS и amoCRM.</p>
-                    <details class="sqns-periods">
-                        <summary>Стоимость за несколько месяцев</summary>
-                        <table><caption class="sqns-sr-only">Стоимость интеграции по периодам</caption><thead><tr><th scope="col">Период</th><th scope="col">Стоимость</th></tr></thead><tbody>
-                            @foreach(array_slice($plans, 1) as $plan)
-                                <tr><th scope="row">{{ $plan['period'] }}</th><td>{{ number_format($plan['price'], 0, '.', ' ') }} руб.</td></tr>
-                            @endforeach
-                        </tbody></table>
-                    </details>
-                    <p class="sqns-terms">Лицензии SQNS и amoCRM оплачиваются отдельно. Настройку и доработки согласуем перед подключением.</p>
-                    <button type="button" class="sqns-button lh-btn-primary" data-lead-open data-lead-offer="Подключение SQNS и amoCRM">Обсудить подключение</button>
-                </div>
-            </section>
-
-            <section class="sqns-section sqns-faq-section" aria-labelledby="sqns-faq-title">
-                <p class="sqns-kicker">FAQ</p>
-                <h2 class="sqns-section-title" id="sqns-faq-title">Вопросы о подключении</h2>
-                <div class="sqns-faq">
-                    @foreach($faqs as $faq)
-                        <details><summary>{{ $faq['question'] }}<span class="sqns-faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>{{ $faq['answer'] }}</p></details>
-                    @endforeach
-                </div>
-            </section>
         </div>
+    </section>
+
+    <div class="container-wrap landing-shell">
+        @include('site.landings.sections.faq', ['section' => [
+            'title' => 'Вопросы о подключении',
+            'items' => $faqs,
+        ]])
     </div>
 @endsection

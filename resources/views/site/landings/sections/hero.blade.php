@@ -308,27 +308,36 @@
     }
 </style>
 
+@php
+    $landingSlug = $landing->slug ?? null;
+@endphp
+
 <section class="landing-section">
     <div class="lh-open">
-        <nav class="lh-bc lh-anim">
+        <nav class="lh-bc lh-anim" aria-label="Хлебные крошки">
             <a href="/">Главная</a>
             <span class="lh-bc-sep">/</span>
-            <a href="/services">Услуги</a>
+            <a href="{{ $section['breadcrumb']['url'] ?? '/services' }}">{{ $section['breadcrumb']['label'] ?? 'Услуги' }}</a>
             <span class="lh-bc-sep">/</span>
-            <span>{{ strip_tags($landing->h1 ?: $landing->title) }}</span>
+            <span aria-current="page">{{ $section['breadcrumb']['current'] ?? strip_tags($landing->h1 ?: $landing->title) }}</span>
         </nav>
 
-        <div class="lh-grid {{ $landing->slug === 'vnedrenie-amocrm' ? 'lh-grid-launch' : '' }}">
+        <div class="lh-grid {{ $landingSlug === 'vnedrenie-amocrm' ? 'lh-grid-launch' : '' }}">
             <div>
                 @if(!empty($section['kicker']))
                     <p class="lh-kicker lh-anim">{{ $section['kicker'] }}</p>
                 @endif
 
                 @php
-                    $heroTitleText = strip_tags($landing->h1 ?: $landing->title);
-                    $heroTitleHtml = $landing->h1 ? strip_tags($landing->h1, '<span>') : e($landing->title);
+                    $landingHeading = $landing->h1 ?? null;
+                    $heading = $section['heading'] ?? null;
+                    $heroTitleText = $heading ?? strip_tags($landingHeading ?: $landing->title);
+                    $heroTitleHtml = $heading !== null || ! $landingHeading ? e($heroTitleText) : strip_tags($landingHeading, '<span>');
+                    $heroAccent = $heading === null && $landingHeading && preg_match('/<span>(.*?)<\/span>/', $landingHeading, $matches)
+                        ? strip_tags($matches[1])
+                        : '';
                 @endphp
-                <h1 class="lh-title" id="lh-typewriter" data-text="{{ $heroTitleText }}" data-accent="{{ $landing->h1 && str_contains($landing->h1, '<span>') ? strip_tags(preg_match('/<span>(.*?)<\/span>/', $landing->h1, $m) ? $m[1] : '') : '' }}">{!! $heroTitleHtml !!}</h1>
+                <h1 class="lh-title" id="lh-typewriter" data-text="{{ $heroTitleText }}" data-accent="{{ $heroAccent }}">{!! $heroTitleHtml !!}</h1>
 
                 @if(!empty($section['lead']))
                     <p class="lh-lead lh-anim">{{ $section['lead'] }}</p>
@@ -336,7 +345,9 @@
 
                 <div class="lh-actions lh-anim">
                     @if(!empty($section['primary_cta']['label']) && !empty($section['primary_cta']['url']))
-                        <a href="{{ $section['primary_cta']['url'] }}" class="lh-btn-primary">{{ $section['primary_cta']['label'] }}</a>
+                        <a href="{{ $section['primary_cta']['url'] }}" class="lh-btn-primary"
+                            @if(!empty($section['primary_cta']['offer'])) data-lead-open data-lead-offer="{{ $section['primary_cta']['offer'] }}" @endif
+                        >{{ $section['primary_cta']['label'] }}</a>
                     @endif
 
                     @if(!empty($section['secondary_cta']['label']) && !empty($section['secondary_cta']['url']))
@@ -345,7 +356,7 @@
                 </div>
             </div>
 
-            @if($landing->slug === 'vnedrenie-amocrm')
+            @if($landingSlug === 'vnedrenie-amocrm')
                 <aside class="lh-launch-card lh-anim" aria-label="Визуальная схема внедрения amoCRM">
                     <div class="lh-launch-canvas" aria-hidden="true">
                         <div class="lh-launch-zone">
