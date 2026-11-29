@@ -122,21 +122,57 @@
         }
         .sqns-pricing-action { grid-area: action; }
 
-        .sqns-feedback-content { max-width: 560px; margin-inline: auto; }
-        .sqns-feedback-form { display: grid; gap: 16px; margin-top: 24px; }
-        .sqns-feedback-label { display: block; margin-bottom: 6px; font-weight: 600; }
-        .sqns-feedback-input {
-            width: 100%;
-            min-height: 48px;
-            padding: 10px 12px;
-            border: 1px solid var(--site-border-strong, #c9ced0);
-            border-radius: var(--site-radius-xl, 8px);
-            background: #fff;
+        .sqns-feedback-panel {
+            display: grid;
+            grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+            align-items: start;
+            gap: 32px;
+            padding: 52px;
+            border-radius: 38px;
+            background: #111;
+            color: #fff;
+            box-shadow: 0 24px 70px rgb(0 0 0 / 18%);
         }
-        textarea.sqns-feedback-input { display: block; resize: vertical; }
+        .sqns-feedback-title {
+            margin-top: 20px;
+            font-family: 'Manrope', system-ui, sans-serif;
+            font-size: clamp(36px, 5vw, 64px);
+            font-weight: 700;
+            line-height: 1;
+        }
+        .sqns-feedback-title span { color: #ff6a00; }
+        .sqns-feedback-card { padding: 32px; border-radius: 30px; background: #fff; color: #0f0f0f; }
+        .sqns-feedback-form { display: grid; gap: 16px; }
+        .sqns-feedback-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #6f6f6f;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .sqns-feedback-input {
+            display: block;
+            width: 100%;
+            padding: 16px 18px;
+            border: 1px solid rgb(15 15 15 / 10%);
+            border-radius: 18px;
+            background: #fcfcfc;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        .sqns-feedback-input::placeholder { color: #666; }
+        textarea.sqns-feedback-input { resize: vertical; }
+        .sqns-feedback-form .lh-btn-primary { width: 100%; min-height: 58px; }
         .sqns-feedback-input[aria-invalid="true"] { border-color: #b91c1c; }
+        .sqns-feedback-status { margin-bottom: 16px; }
         .sqns-feedback-error { margin-top: 4px; color: #b91c1c; font-size: 14px; }
         .sqns-feedback-note { color: var(--site-text-muted, #646b71); font-size: 13px; text-decoration: underline; }
+
+        @media (max-width: 1100px) {
+            .sqns-feedback-panel { grid-template-columns: minmax(0, 1fr); padding: 32px; }
+            .sqns-feedback-title { margin-top: 0; }
+        }
 
         @media (max-width: 767px) {
             .sqns-pricing-layout {
@@ -145,6 +181,11 @@
                 grid-template-areas: "intro" "prices" "action";
                 gap: 20px;
             }
+            .sqns-feedback-panel { padding: 24px 16px; gap: 20px; border-radius: 24px; }
+            .sqns-feedback-title { font-size: 28px; line-height: 1.1; }
+            .sqns-feedback-card { padding: 20px; border-radius: 20px; }
+            .sqns-feedback-input { font-size: 16px; }
+            .sqns-feedback-form .lh-btn-primary { min-height: 48px; }
         }
     </style>
 @endpush
@@ -223,46 +264,46 @@
 
     <section class="landing-section" id="sqns-feedback" aria-labelledby="sqns-feedback-title">
         <div class="container-wrap">
-            <div class="sqns-feedback-content">
-                <h2 class="lc-title" id="sqns-feedback-title">Обратная связь</h2>
+            <div class="sqns-feedback-panel">
+                <h2 class="sqns-feedback-title" id="sqns-feedback-title">Обсудим подключение <span>SQNS</span></h2>
 
-                @if(session('landing_form_success'))
-                    <p class="site-subtitle" role="status">{{ session('landing_form_success') }}</p>
-                @endif
+                <div class="sqns-feedback-card">
+                    @if(session('landing_form_success'))
+                        <p class="sqns-feedback-status" role="status">{{ session('landing_form_success') }}</p>
+                    @endif
 
-                <form action="{{ route('site.inquiries.store') }}" method="POST" class="sqns-feedback-form">
-                    @csrf
-                    <input type="hidden" name="name" value="Заявка со страницы SQNS">
-                    <input type="hidden" name="landing_title" value="{{ $widget->title }}">
-                    <input type="hidden" name="offer_type" value="Подключение SQNS и amoCRM">
-                    <input type="hidden" name="page_url" value="{{ route('site.widgets.show', $widget->slug) }}">
-                    <input type="hidden" name="form_anchor" value="sqns-feedback">
+                    <form action="{{ route('site.inquiries.store') }}" method="POST" class="sqns-feedback-form">
+                        @csrf
+                        <input type="hidden" name="name" value="Заявка со страницы SQNS">
+                        <input type="hidden" name="landing_title" value="{{ $widget->title }}">
+                        <input type="hidden" name="offer_type" value="Подключение SQNS и amoCRM">
+                        <input type="hidden" name="page_url" value="{{ route('site.widgets.show', $widget->slug) }}">
+                        <input type="hidden" name="form_anchor" value="sqns-feedback">
 
-                    <div>
-                        <label class="sqns-feedback-label" for="sqns-feedback-contact">Контакт</label>
-                        <input class="sqns-feedback-input" id="sqns-feedback-contact" name="contact" type="text"
-                            value="{{ old('form_anchor') === 'sqns-feedback' ? old('contact') : '' }}"
-                            placeholder="Телефон, Telegram или email" maxlength="190" required
-                            @error('contact', 'sqnsFeedback') aria-invalid="true" aria-describedby="sqns-feedback-contact-error" @enderror>
-                        @error('contact', 'sqnsFeedback')
-                            <p class="sqns-feedback-error" id="sqns-feedback-contact-error">{{ $message }}</p>
-                        @enderror
-                    </div>
+                        <div>
+                            <label class="sqns-feedback-label" for="sqns-feedback-contact">Контакт</label>
+                            <input class="sqns-feedback-input" id="sqns-feedback-contact" name="contact" type="text"
+                                value="{{ old('form_anchor') === 'sqns-feedback' ? old('contact') : '' }}"
+                                placeholder="Телефон, Telegram или email" maxlength="190" required
+                                @error('contact', 'sqnsFeedback') aria-invalid="true" aria-describedby="sqns-feedback-contact-error" @enderror>
+                            @error('contact', 'sqnsFeedback')
+                                <p class="sqns-feedback-error" id="sqns-feedback-contact-error">{{ $message }}</p>
+                            @enderror
+                        </div>
 
-                    <div>
-                        <label class="sqns-feedback-label" for="sqns-feedback-message">Сообщение (необязательно)</label>
-                        <textarea class="sqns-feedback-input" id="sqns-feedback-message" name="message" rows="3" maxlength="3000"
-                            @error('message', 'sqnsFeedback') aria-invalid="true" aria-describedby="sqns-feedback-message-error" @enderror>{{ old('form_anchor') === 'sqns-feedback' ? old('message') : '' }}</textarea>
-                        @error('message', 'sqnsFeedback')
-                            <p class="sqns-feedback-error" id="sqns-feedback-message-error">{{ $message }}</p>
-                        @enderror
-                    </div>
+                        <div>
+                            <label class="sqns-feedback-label" for="sqns-feedback-message">Сообщение (необязательно)</label>
+                            <textarea class="sqns-feedback-input" id="sqns-feedback-message" name="message" rows="3" maxlength="3000"
+                                @error('message', 'sqnsFeedback') aria-invalid="true" aria-describedby="sqns-feedback-message-error" @enderror>{{ old('form_anchor') === 'sqns-feedback' ? old('message') : '' }}</textarea>
+                            @error('message', 'sqnsFeedback')
+                                <p class="sqns-feedback-error" id="sqns-feedback-message-error">{{ $message }}</p>
+                            @enderror
+                        </div>
 
-                    <div>
                         <button class="lh-btn-primary" type="submit">Отправить</button>
-                    </div>
-                    <p><a class="sqns-feedback-note" href="{{ route('site.policy') }}">Политика обработки персональных данных</a></p>
-                </form>
+                        <p><a class="sqns-feedback-note" href="{{ route('site.policy') }}">Политика обработки персональных данных</a></p>
+                    </form>
+                </div>
             </div>
         </div>
     </section>
