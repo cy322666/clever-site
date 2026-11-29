@@ -27,4 +27,11 @@ class WidgetController extends Controller
 
         return view($widget->slug === 'sqns' ? 'site.widgets.sqns' : 'site.widgets.show', compact('widget'));
     }
+
+    public function sqnsSetup(): View
+    {
+        abort_unless(Widget::query()->where('status', 'published')->where('slug', 'sqns')->exists(), 404);
+
+        return view('site.widgets.sqns-setup');
+    }
 }

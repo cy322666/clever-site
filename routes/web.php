@@ -86,6 +86,7 @@ Route::get('/articles/{slug}', [ArticleController::class, 'show'])->name('site.a
 Route::get('/solutions/{slug}', [LandingController::class, 'show'])->name('site.landings.show');
 Route::view('/amocrm-license-renewal', 'site.license-renewal')->name('site.license-renewal');
 Route::get('/widgets', [WidgetController::class, 'index'])->name('site.widgets.index');
+Route::get('/widgets/sqns/setup', [WidgetController::class, 'sqnsSetup'])->name('site.widgets.sqns.setup');
 Route::get('/widgets/{slug}', [WidgetController::class, 'show'])->name('site.widgets.show');
 Route::get('/about', AboutController::class)->name('site.about');
 Route::view('/faq', 'site.faq.index', [
