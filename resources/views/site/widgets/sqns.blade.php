@@ -213,7 +213,6 @@
     <section class="landing-section" id="sqns-demo" aria-labelledby="sqns-demo-title">
         <div class="container-wrap">
             <h2 class="lc-title" id="sqns-demo-title">Демо интеграции</h2>
-            <p class="site-subtitle"><a class="site-link" href="{{ route('site.widgets.sqns.setup') }}">Инструкция по подключению</a></p>
             <p class="sqns-demo-placeholder">Видео скоро появится</p>
         </div>
     </section>

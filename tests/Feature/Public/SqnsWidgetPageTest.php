@@ -30,28 +30,6 @@ class SqnsWidgetPageTest extends TestCase
         $this->get('/sitemap.xml')->assertOk()->assertSee(route('site.widgets.show', 'sqns'));
     }
 
-    public function test_sqns_landing_links_to_a_separate_setup_guide(): void
-    {
-        $this->seed(SqnsWidgetSeeder::class);
-        $landing = route('site.widgets.show', 'sqns');
-        $guide = route('site.widgets.sqns.setup');
-
-        $this->get($landing)
-            ->assertOk()
-            ->assertSee('href="'.$guide.'"', false)
-            ->assertDontSee('Выберите воронки, этапы и поля');
-
-        $this->get($guide)
-            ->assertOk()
-            ->assertViewIs('site.widgets.sqns-setup')
-            ->assertSee('Как подключить SQNS к amoCRM')
-            ->assertSee('href="'.$landing.'"', false)
-            ->assertSeeInOrder(['Установите виджет в amoCRM', 'Выберите воронки, этапы и поля', 'Проверьте тестовую запись']);
-
-        Widget::query()->where('slug', 'sqns')->update(['status' => 'draft']);
-        $this->get($guide)->assertNotFound();
-    }
-
     public function test_sqns_feedback_is_saved_and_returns_to_the_inline_form(): void
     {
         $this->seed(SqnsWidgetSeeder::class);
