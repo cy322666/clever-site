@@ -25,6 +25,19 @@ class SiteInquiryRequest extends FormRequest
             'page_url' => $this->filled('page_url') ? trim((string) $this->input('page_url')) : null,
             'form_anchor' => $this->filled('form_anchor') ? trim((string) $this->input('form_anchor')) : null,
         ]);
+
+        if ($this->input('form_anchor') === 'sqns-feedback') {
+            $this->errorBag = 'sqnsFeedback';
+        }
+    }
+
+    protected function getRedirectUrl(): string
+    {
+        if ($this->errorBag === 'sqnsFeedback') {
+            return route('site.widgets.show', 'sqns').'#sqns-feedback';
+        }
+
+        return parent::getRedirectUrl();
     }
 
     public function rules(): array
@@ -100,6 +113,7 @@ class SiteInquiryRequest extends FormRequest
             'retailcrm',
             'roistat',
             'sheets',
+            'sqns',
             'telegram',
             'tilda',
             'uis',

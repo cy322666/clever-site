@@ -2,7 +2,9 @@
 
 namespace Tests\Feature\Public;
 
+use App\Models\SiteInquiry;
 use App\Models\Widget;
+use App\Services\TelegramNotifier;
 use Database\Seeders\SqnsWidgetSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -21,10 +23,58 @@ class SqnsWidgetPageTest extends TestCase
             ->assertSee('Интеграция SQNS и amoCRM для клиник | CleverCRM')
             ->assertSee('data-lead-offer="Подключение SQNS и amoCRM"', false)
             ->assertSee('action="'.route('site.inquiries.store').'"', false)
+            ->assertSeeInOrder(['Вопросы о подключении', 'id="sqns-feedback"', 'name="form_anchor" value="sqns-feedback"'], false)
             ->assertSee('<link rel="canonical" href="'.route('site.widgets.show', 'sqns').'">', false);
 
         $this->get('/widgets')->assertOk()->assertSee('href="'.route('site.widgets.show', 'sqns').'"', false);
         $this->get('/sitemap.xml')->assertOk()->assertSee(route('site.widgets.show', 'sqns'));
+    }
+
+    public function test_sqns_feedback_is_saved_and_returns_to_the_inline_form(): void
+    {
+        $this->seed(SqnsWidgetSeeder::class);
+        $widget = Widget::query()->where('slug', 'sqns')->firstOrFail();
+        $page = route('site.widgets.show', 'sqns');
+        $this->mock(TelegramNotifier::class)->shouldReceive('sendSiteInquiry')->once();
+
+        $this->from($page)->post(route('site.inquiries.store'), [
+            'name' => 'Заявка со страницы SQNS',
+            'contact' => 'demo@example.com',
+            'message' => 'Хотим подключить SQNS к amoCRM',
+            'landing_title' => $widget->title,
+            'offer_type' => 'Подключение SQNS и amoCRM',
+            'page_url' => $page,
+            'form_anchor' => 'sqns-feedback',
+        ])->assertRedirect($page.'#sqns-feedback')->assertSessionHas('landing_form_success');
+
+        $this->assertDatabaseHas(SiteInquiry::class, [
+            'contact' => 'demo@example.com',
+            'message' => 'Хотим подключить SQNS к amoCRM',
+            'landing_title' => $widget->title,
+            'offer_type' => 'Подключение SQNS и amoCRM',
+            'page_url' => $page,
+        ]);
+
+        $this->get($page)->assertSee('Заявка отправлена.');
+    }
+
+    public function test_sqns_feedback_validation_does_not_open_the_shared_popup(): void
+    {
+        $this->seed(SqnsWidgetSeeder::class);
+        $page = route('site.widgets.show', 'sqns');
+
+        $this->from($page)->post(route('site.inquiries.store'), [
+            'name' => 'Заявка со страницы SQNS',
+            'contact' => '',
+            'message' => 'Хочу узнать про подключение',
+            'form_anchor' => 'sqns-feedback',
+        ])->assertRedirect($page.'#sqns-feedback')->assertSessionHasErrorsIn('sqnsFeedback', 'contact');
+
+        $this->get($page)
+            ->assertSee('id="sqns-feedback-contact-error"', false)
+            ->assertSee('Укажите телефон, Telegram или email')
+            ->assertSee('Хочу узнать про подключение')
+            ->assertDontSee('class="lead-popup is-open"', false);
     }
 
     public function test_sqns_schema_has_the_same_faq_and_prices_as_the_visible_page(): void

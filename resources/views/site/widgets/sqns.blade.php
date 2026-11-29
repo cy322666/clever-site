@@ -122,6 +122,22 @@
         }
         .sqns-pricing-action { grid-area: action; }
 
+        .sqns-feedback-content { max-width: 560px; margin-inline: auto; }
+        .sqns-feedback-form { display: grid; gap: 16px; margin-top: 24px; }
+        .sqns-feedback-label { display: block; margin-bottom: 6px; font-weight: 600; }
+        .sqns-feedback-input {
+            width: 100%;
+            min-height: 48px;
+            padding: 10px 12px;
+            border: 1px solid var(--site-border-strong, #c9ced0);
+            border-radius: var(--site-radius-xl, 8px);
+            background: #fff;
+        }
+        textarea.sqns-feedback-input { display: block; resize: vertical; }
+        .sqns-feedback-input[aria-invalid="true"] { border-color: #b91c1c; }
+        .sqns-feedback-error { margin-top: 4px; color: #b91c1c; font-size: 14px; }
+        .sqns-feedback-note { color: var(--site-text-muted, #646b71); font-size: 13px; text-decoration: underline; }
+
         @media (max-width: 767px) {
             .sqns-pricing-layout {
                 grid-template-columns: minmax(0, 1fr);
@@ -204,4 +220,50 @@
             'items' => $faqs,
         ]])
     </div>
+
+    <section class="landing-section" id="sqns-feedback" aria-labelledby="sqns-feedback-title">
+        <div class="container-wrap">
+            <div class="sqns-feedback-content">
+                <h2 class="lc-title" id="sqns-feedback-title">Обратная связь</h2>
+
+                @if(session('landing_form_success'))
+                    <p class="site-subtitle" role="status">{{ session('landing_form_success') }}</p>
+                @endif
+
+                <form action="{{ route('site.inquiries.store') }}" method="POST" class="sqns-feedback-form">
+                    @csrf
+                    <input type="hidden" name="name" value="Заявка со страницы SQNS">
+                    <input type="hidden" name="landing_title" value="{{ $widget->title }}">
+                    <input type="hidden" name="offer_type" value="Подключение SQNS и amoCRM">
+                    <input type="hidden" name="page_url" value="{{ route('site.widgets.show', $widget->slug) }}">
+                    <input type="hidden" name="form_anchor" value="sqns-feedback">
+
+                    <div>
+                        <label class="sqns-feedback-label" for="sqns-feedback-contact">Контакт</label>
+                        <input class="sqns-feedback-input" id="sqns-feedback-contact" name="contact" type="text"
+                            value="{{ old('form_anchor') === 'sqns-feedback' ? old('contact') : '' }}"
+                            placeholder="Телефон, Telegram или email" maxlength="190" required
+                            @error('contact', 'sqnsFeedback') aria-invalid="true" aria-describedby="sqns-feedback-contact-error" @enderror>
+                        @error('contact', 'sqnsFeedback')
+                            <p class="sqns-feedback-error" id="sqns-feedback-contact-error">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div>
+                        <label class="sqns-feedback-label" for="sqns-feedback-message">Сообщение (необязательно)</label>
+                        <textarea class="sqns-feedback-input" id="sqns-feedback-message" name="message" rows="3" maxlength="3000"
+                            @error('message', 'sqnsFeedback') aria-invalid="true" aria-describedby="sqns-feedback-message-error" @enderror>{{ old('form_anchor') === 'sqns-feedback' ? old('message') : '' }}</textarea>
+                        @error('message', 'sqnsFeedback')
+                            <p class="sqns-feedback-error" id="sqns-feedback-message-error">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div>
+                        <button class="lh-btn-primary" type="submit">Отправить</button>
+                    </div>
+                    <p><a class="sqns-feedback-note" href="{{ route('site.policy') }}">Политика обработки персональных данных</a></p>
+                </form>
+            </div>
+        </div>
+    </section>
 @endsection
